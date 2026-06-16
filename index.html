@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Senhas Seguras</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #121214;
+            color: #ffffff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            background-color: #202024;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            width: 350px;
+        }
+        .result-container {
+            background-color: #121214;
+            padding: 10px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+            word-break: break-all;
+            font-weight: bold;
+            color: #00e676;
+            text-align: center;
+        }
+        .option {
+            margin: 10px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #00e676;
+            border: none;
+            color: #121214;
+            font-weight: bold;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        button:hover {
+            background-color: #00b554;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gerador de Senhas</h2>
+    <div class="result-container" id="password-display">Sua senha aparecerá aqui</div>
+    
+    <div class="option">
+        <label>Comprimento: <span id="length-val">12</span></label>
+        <input type="range" id="length" min="6" max="30" value="12">
+    </div>
+    <div class="option">
+        <label>Incluir Maiúsculas</label>
+        <input type="checkbox" id="uppercase" checked>
+    </div>
+    <div class="option">
+        <label>Incluir Números</label>
+        <input type="checkbox" id="numbers" checked>
+    </div>
+    <div class="option">
+        <label>Incluir Símbolos</label>
+        <input type="checkbox" id="symbols" checked>
+    </div>
+
+    <button id="generate-btn">Gerar Senha Forte</button>
+</div>
+
+<script>
+    const lengthInput = document.getElementById('length');
+    const lengthVal = document.getElementById('length-val');
+    const uppercaseInput = document.getElementById('uppercase');
+    const numbersInput = document.getElementById('numbers');
+    const symbolsInput = document.getElementById('symbols');
+    const generateBtn = document.getElementById('generate-btn');
+    const passwordDisplay = document.getElementById('password-display');
+
+    // Atualiza o texto do comprimento dinamicamente
+    lengthInput.addEventListener('input', () => {
+        lengthVal.innerText = lengthInput.value;
+    });
+
+    // Listas de caracteres baseadas em conjuntos matemáticos
+    const lowercaseChars = "abcdefghijklmnopqrstuvwxyz";
+    const uppercaseChars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+    const numberChars = "0123456789";
+    const symbolChars = "!@#$%^&*()_+~`|}{[]:;?><,./-=";
+
+    function generatePassword() {
+        let characterPool = lowercaseChars; // Minúsculas sempre inclusas
+        let password = "";
+
+        if (uppercaseInput.checked) characterPool += uppercaseChars;
+        if (numbersInput.checked) characterPool += numberChars;
+        if (symbolsInput.checked) characterPool += symbolChars;
+
+        const length = parseInt(lengthInput.value);
+
+        // Algoritmo de escolha aleatória (Programação)
+        for (let i = 0; i < length; i++) {
+            const randomIndex = Math.floor(Math.random() * characterPool.length);
+            password += characterPool[randomIndex];
+        }
+
+        passwordDisplay.innerText = password;
+    }
+
+    generateBtn.addEventListener('click', generatePassword);
+</script>
+
+</body>
+</html>
